@@ -19,6 +19,8 @@ import { useAuth } from "../../../context/AuthContext";
 import { useLoaderData, useParams } from "react-router-dom";
 import { Skeleton } from "antd";
 
+type ChemistryInput = Omit<AnalyteInput, "analyteValue"> & { analyteValue: number };
+
 const ChemistryAnalyteInputPage = (props: { name: string, link?: string }) => {
   
   // Function to print out the report pdf file
@@ -113,7 +115,7 @@ const ChemistryAnalyteInputPage = (props: { name: string, link?: string }) => {
   const analyteNameRefs = useRef<HTMLDivElement[]>([]);
 
   const [isInputFull, setIsInputFull] = useState<boolean>(false);
-  const [analyteValues, setAnalyteValues] = useState<AnalyteInput[]>([]);
+  const [analyteValues, setAnalyteValues] = useState<ChemistryInput[]>([]);
   const [invalidIndexes, setInvalidIndexes] = useState<Set<number> | null>(null);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [modalData, setModalData] = useState<{ invalidIndex: number, comment: string }[]>([]);
@@ -206,7 +208,7 @@ const ChemistryAnalyteInputPage = (props: { name: string, link?: string }) => {
     min: number,
     max: number
   ) {
-    const newValues: AnalyteInput[] = [...analyteValues];
+    const newValues: ChemistryInput[] = [...analyteValues];
     newValues[index] = {
       analyteInputID: "",
       reportID: "",

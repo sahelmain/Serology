@@ -19,7 +19,6 @@ import ErrorPage from "./pages/ErrorPage";
 import StudentResultsInProgress from "./pages/StudentView/StudentResultsInProgress";
 import ChemistryCustomQCBuild from "./pages/General/Chemistry/ChemistryCustomQCBuild";
 import ChemistryCustomTests from "./pages/General/Chemistry/ChemistryCustomTests";
-import Student_QC_Review from "./pages/StudentView/StudentReviewControls";
 import Faculty_QC_Review from "./pages/FacultyView/FacultyReviewControls";
 import ChemistryQCTypeButtonsPage from "./pages/General/Chemistry/ChemistryQCTypeSelection";
 import Layout from "./utils/Layout";

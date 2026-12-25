@@ -9,7 +9,8 @@ interface AnalyteProps {
   value: string;
   titerMin?: string;
   titerMax?: string;
-  type: 'quantitative' | 'qualitative' | 'qualitative_titer';
+  // Legacy chemistry screens omit the serology display type.
+  type?: 'quantitative' | 'qualitative' | 'qualitative_titer';
   expectedRange?: string;
   handleInputChange: (value: string) => void;
 }

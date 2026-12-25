@@ -49,6 +49,11 @@ export interface ReportData{
     }[];
 }
 
+// Chemistry forms save a subset of the fields in a complete lot.
+export type ChemistryLotDraft = Omit<AdminQCLot, "Qualitative" | "analytes"> & {
+    analytes: Omit<AdminQCLot["analytes"][number], "type">[];
+};
+
 export interface AdminQCLot {
     adminQCLotID?: string;
     qcName: string;

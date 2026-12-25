@@ -433,7 +433,7 @@ export const SerologyTestInputPage = () => {
               setQCElements((prevState) => {
                 const newState = prevState.map((item) => {
                   if (item.analyteName === info.row.original.analyteName) {
-                    const new_level = item.titerMin.replace(/^0+(?!:|$)/, "");
+                    const new_level = item.titerMin?.replace(/^0+(?!:|$)/, "");
                     return { ...item, titerMin: new_level };
                   } else return item;
                 });

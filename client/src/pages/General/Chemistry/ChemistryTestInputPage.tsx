@@ -31,7 +31,7 @@ import {
 } from "../../../utils/MOCK_DATA";
 import { DefinedRequestError, Department, ErrorCode, qcTypeLinkList, renderSubString } from "../../../utils/utils";
 import { Backdrop, Button, ButtonBase } from "@mui/material";
-import { AdminQCLot } from "../../../utils/indexedDB/IDBSchema";
+import { AdminQCLot, ChemistryLotDraft } from "../../../utils/indexedDB/IDBSchema";
 import { useForm, SubmitHandler } from "react-hook-form";
 import NavBar from "../../../components/NavBar";
 import { DatePicker } from "antd";
@@ -142,7 +142,7 @@ export const ChemistryTestInputPage = () => {
     }
 
     // Map the input data to AdminQCLot
-    const qcDataToSave: AdminQCLot = {
+    const qcDataToSave: ChemistryLotDraft = {
       qcName:
         qcTypeLinkList.find((qcType) => qcType.link.includes(item))?.name ?? "",
       lotNumber: data.lotNumber || "",
