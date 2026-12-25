@@ -2,6 +2,25 @@
 
 A teaching application for simulated laboratory coursework. Faculty configure quality controls and review student submissions. Students enter simulated chemistry or serology results, review reports and inspect trends on Levey–Jennings charts. Use fictional classroom examples.
 
+## Inside the dashboard
+
+The [faculty review screen](client/src/pages/FacultyView/Simple_Faculty_Review_Controls.tsx) opens a [detail view](client/src/pages/General/Serology/SerologyLeveyJennings.tsx) for the selected item. The same API response drives a D3 trend chart and a paginated table. The chart shows changes over time. The table lets the reviewer find the corresponding date, initials and comment.
+
+```mermaid
+flowchart LR
+    A[Faculty review] --> B[React detail page]
+    B --> C[ASP.NET report API]
+    C --> D[Report rows]
+    D --> E[D3 chart]
+    D --> F[TanStack table]
+```
+
+The [student form](client/src/pages/General/Serology/SerologyTestInputPage.tsx) uses [handwritten example arrays](client/src/utils/SerologyMockData.js) for classroom inputs. Some arrays are empty. A new installation needs simulation records in the database for the review chart to show history.
+
+## My contribution to this version
+
+I [fixed the TypeScript build](https://github.com/sahelmain/Serology/commit/ecd10f53d4414fe3cfb321763ec3a880c1cd8e1d) by giving partially saved forms their own draft type and handling an optional field used by the shared input component. I also documented how to start the client and API together and removed generated Visual Studio files from version control.
+
 ## Code map
 
 | Area | Entry point |
