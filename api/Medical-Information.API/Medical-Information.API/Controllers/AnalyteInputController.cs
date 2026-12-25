@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+﻿using Medical_Information.API.Mappings;
 using Medical_Information.API.Enums;
 using Medical_Information.API.Models.Domain;
 using Medical_Information.API.Models.DTO;
@@ -14,12 +14,10 @@ namespace Medical_Information.API.Controllers
     public class AnalyteInputController : ControllerBase
     {
         private readonly IAnalyteInputRepository inputRepository;
-        private readonly IMapper mapper;
 
-        public AnalyteInputController(IAnalyteInputRepository inputRepository, IMapper mapper)
+        public AnalyteInputController(IAnalyteInputRepository inputRepository)
         {
             this.inputRepository = inputRepository;
-            this.mapper = mapper;
         }
 
         [HttpGet]
@@ -44,7 +42,7 @@ namespace Medical_Information.API.Controllers
         [Route("StudentCreate/{reportId:Guid}")]
         public async Task<IActionResult> CreateInputsForStudent([FromBody] List<AnalyteInputDTO> inputList, [FromRoute] Guid reportId)
         {
-            var inputListModel = mapper.Map<List<AnalyteInput>>(inputList);
+            var inputListModel = inputList.Select(item => item.ToDomain()).ToList();
 
             await inputRepository.CreateAnalyteInputForStudent(inputListModel, reportId);
 

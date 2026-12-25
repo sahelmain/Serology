@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+﻿using Medical_Information.API.Mappings;
 using Medical_Information.API.Models.Domain;
 using Medical_Information.API.Models.DTO;
 using Medical_Information.API.Repositories.Interfaces;
@@ -12,12 +12,10 @@ namespace Medical_Information.API.Controllers
     public class AnalytesController : ControllerBase
     {
         private readonly IAnalyteRepository analyteRepository;
-        private readonly IMapper mapper;
 
-        public AnalytesController(IAnalyteRepository analyteRepository, IMapper mapper)
+        public AnalytesController(IAnalyteRepository analyteRepository)
         {
             this.analyteRepository = analyteRepository;
-            this.mapper = mapper;
         }
 
         [HttpGet]
@@ -25,20 +23,18 @@ namespace Medical_Information.API.Controllers
         {
             var analyteModel = await analyteRepository.GetAllAnalytesAsync();
 
-            var analyteDTO = mapper.Map<List<Analyte>>(analyteModel);
-
-            return Ok(analyteDTO);
+            return Ok(analyteModel);
         }
 
         [HttpPost]
         [Route("{lotId:Guid}")]
         public async Task<IActionResult> CreateAnalyte([FromRoute] Guid lotId, [FromBody] AddAnalyteRequestDTO dto)
         {
-            var analyteModel = mapper.Map<Analyte>(dto);
+            var analyteModel = dto.ToDomain();
 
             await analyteRepository.CreateAnalyteAsync(analyteModel);
 
-            var analyteDTO = mapper.Map<AnalyteDTO>(analyteModel);
+            var analyteDTO = analyteModel.ToDto();
 
             return CreatedAtAction("Get", new { id = analyteDTO.AnalyteID }, analyteDTO);
         }
@@ -49,7 +45,7 @@ namespace Medical_Information.API.Controllers
         {
             var analyteModels = await analyteRepository.GetAllAnalytesFromQCLotAsync(lotId);
 
-            var analyteDTO = mapper.Map<List<AnalyteDTO>>(analyteModels);
+            var analyteDTO = analyteModels.Select(item => item.ToDto()).ToList();
 
             return Ok(analyteDTO);
         }

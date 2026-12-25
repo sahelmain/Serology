@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+﻿using Medical_Information.API.Mappings;
 using Medical_Information.API.Enums;
 using Medical_Information.API.Models.Domain;
 using Medical_Information.API.Models.DTO;
@@ -15,13 +15,11 @@ namespace Medical_Information.API.Controllers
     public class AdminQCLotsController : ControllerBase
     {
         private readonly IAdminQCLotRepository adminQCLotRepository;
-        private readonly IMapper mapper;
         private readonly IAnalyteRepository analyteRepository;
 
-        public AdminQCLotsController(IAdminQCLotRepository adminQCLotRepository, IMapper mapper, IAnalyteRepository analyteRepository)
+        public AdminQCLotsController(IAdminQCLotRepository adminQCLotRepository, IAnalyteRepository analyteRepository)
         {
             this.adminQCLotRepository = adminQCLotRepository;
-            this.mapper = mapper;
             this.analyteRepository = analyteRepository;
         }
 
@@ -30,7 +28,7 @@ namespace Medical_Information.API.Controllers
         {
             var qcLotsModels = await adminQCLotRepository.GetAllQCLotsAsync();
 
-            var qcLotsDTO = mapper.Map<List<AdminQCLotDTO>>(qcLotsModels);
+            var qcLotsDTO = qcLotsModels.Select(item => item.ToDto()).ToList();
 
             return Ok(qcLotsDTO);
         }
@@ -41,7 +39,7 @@ namespace Medical_Information.API.Controllers
         {
             var qcLotModel = await adminQCLotRepository.GetQCLotByIDAsync(id);
 
-            var qcLotDTO = mapper.Map<AdminQCLotDTO>(qcLotModel);
+            var qcLotDTO = qcLotModel?.ToDto();
 
             return Ok(qcLotDTO);
         }
@@ -51,7 +49,7 @@ namespace Medical_Information.API.Controllers
         {
             var qclotModels = await adminQCLotRepository.GetAdminQCLotsByNameListAsync(names);
 
-            var qclotDTOs = mapper.Map<List<AdminQCLotDTO>>(qclotModels);
+            var qclotDTOs = qclotModels.Select(item => item.ToDto()).ToList();
 
             return Ok(qclotDTOs);
         }
@@ -62,7 +60,7 @@ namespace Medical_Information.API.Controllers
         {
             var qclotModels = await adminQCLotRepository.GetAdminQCLotsByIdListAsync(lotId);
 
-            var qclotDTOs = mapper.Map<List<AdminQCLotDTO>>(qclotModels);
+            var qclotDTOs = qclotModels.Select(item => item.ToDto()).ToList();
 
             return Ok(qclotDTOs);
         }
@@ -90,7 +88,7 @@ namespace Medical_Information.API.Controllers
                 });
             }
 
-            var qcLotDTO = mapper.Map<AdminQCLotDTO>(qcLotModel);
+            var qcLotDTO = qcLotModel?.ToDto();
 
             return Ok(qcLotDTO);
         }
@@ -128,7 +126,7 @@ namespace Medical_Information.API.Controllers
             {
                 if (analyteDTO != null)
                 {
-                    var analyteModel = mapper.Map<Analyte>(analyteDTO);
+                    var analyteModel = analyteDTO.ToDomain();
 
                     qclotModel.Analytes.Add(analyteModel);
                 }
@@ -136,7 +134,7 @@ namespace Medical_Information.API.Controllers
 
             await adminQCLotRepository.CreateQCLotAsync(qclotModel);
 
-            var qclotDTO = mapper.Map<AdminQCLotDTO>(qclotModel);
+            var qclotDTO = qclotModel.ToDto();
 
             //return CreatedAtAction("Get", new { id = qclotDTO.AdminQCLotID }, qclotDTO);
             return Ok(qclotDTO);
@@ -147,7 +145,7 @@ namespace Medical_Information.API.Controllers
         public async Task<IActionResult> UpdateQCLot([FromRoute] Guid id, [FromBody] UpdateAdminQCLotDTO dto)
         {
 
-            var qclotModel = mapper.Map<AdminQCLot>(dto);
+            var qclotModel = dto.ToDomain();
 
             qclotModel = await adminQCLotRepository.UpdateQCLotAsync(id, qclotModel);
 

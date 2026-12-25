@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+﻿using Medical_Information.API.Mappings;
 using Medical_Information.API.Enums;
 using Medical_Information.API.Models.Domain;
 using Medical_Information.API.Models.DTO;
@@ -13,19 +13,17 @@ namespace Medical_Information.API.Controllers
     public class StudentReportController : ControllerBase
     {
         private readonly IStudentReportRepository studentReportRepository;
-        private readonly IMapper mapper;
 
-        public StudentReportController(IStudentReportRepository studentReportRepository, IMapper mapper)
+        public StudentReportController(IStudentReportRepository studentReportRepository)
         {
             this.studentReportRepository = studentReportRepository;
-            this.mapper = mapper;
         }
 
         [HttpPost]
         [Route("Create")]
         public async Task<IActionResult> CreateStudentReport([FromBody] List<AddStudentReportDTO> dto) 
         {
-            var newStudentReportModels = mapper.Map<List<StudentReport>>(dto);
+            var newStudentReportModels = dto.Select(item => item.ToDomain()).ToList();
 
             var res = await studentReportRepository.CreateStudentReportAsync(newStudentReportModels);
 
@@ -37,7 +35,7 @@ namespace Medical_Information.API.Controllers
         {
             var studentReportModels = await studentReportRepository.GetAllStudentReportsAsync();
 
-            var studentReportDTOs = mapper.Map<List<StudentReportDTO>>(studentReportModels);
+            var studentReportDTOs = studentReportModels.Select(item => item.ToDto()).ToList();
 
             return Ok(studentReportDTOs);
         }
@@ -47,7 +45,7 @@ namespace Medical_Information.API.Controllers
         {
             var studentReportModels = await studentReportRepository.GetStudentReportsByStudentIdAsync(studentId);
 
-            var studentReportDTOs = mapper.Map<List<StudentReportDTO>>(studentReportModels);
+            var studentReportDTOs = studentReportModels.Select(item => item.ToDto()).ToList();
 
             return Ok(studentReportDTOs);
         }
@@ -58,7 +56,7 @@ namespace Medical_Information.API.Controllers
         {
             var studentReportModel = await studentReportRepository.GetStudentReportByIdAsync(id);
 
-            var studentReportDTO = mapper.Map<StudentReportDTO>(studentReportModel);
+            var studentReportDTO = studentReportModel?.ToDto();
 
             if (studentReportDTO == null)
             {

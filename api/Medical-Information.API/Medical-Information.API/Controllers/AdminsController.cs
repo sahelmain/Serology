@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+﻿using Medical_Information.API.Mappings;
 using Medical_Information.API.CustomActionFilter;
 using Medical_Information.API.Models.Domain;
 using Medical_Information.API.Models.DTO;
@@ -14,12 +14,10 @@ namespace Medical_Information.API.Controllers
     public class AdminsController : ControllerBase
     {
         private readonly IAdminRepository adminRepository;
-        private readonly IMapper mapper;
 
-        public AdminsController(IAdminRepository adminRepository, IMapper mapper)
+        public AdminsController(IAdminRepository adminRepository)
         {
             this.adminRepository = adminRepository;
-            this.mapper = mapper;
         }
 
         [HttpGet]
@@ -28,7 +26,7 @@ namespace Medical_Information.API.Controllers
         {
             var adminsDomain = await adminRepository.GetAdminAsync(filterQuery);
 
-            var adminsDTO = mapper.Map<List<AdminDTO>>(adminsDomain);
+            var adminsDTO = adminsDomain.Select(item => item.ToDto()).ToList();
 
             return Ok(adminsDTO);
         }
@@ -45,7 +43,7 @@ namespace Medical_Information.API.Controllers
                 return NotFound();
             }
 
-            var adminDTO = mapper.Map<AdminDTO>(adminDomain);
+            var adminDTO = adminDomain.ToDto();
 
             return Ok(adminDTO);
         }
@@ -92,7 +90,7 @@ namespace Medical_Information.API.Controllers
                 return NotFound("Admin does not exist");
             }
 
-            var adminDTO = mapper.Map<AdminDTO>(adminModel);
+            var adminDTO = adminModel.ToDto();
 
             return Ok(adminDTO);
         }

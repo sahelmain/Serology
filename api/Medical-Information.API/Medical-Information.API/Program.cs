@@ -1,5 +1,4 @@
 using Medical_Information.API.Data;
-using Medical_Information.API.Mappings;
 using Medical_Information.API.Repositories.Interfaces;
 using Medical_Information.API.Repositories.Interfaces.Auth;
 using Medical_Information.API.Repositories.LocalImplementation;
@@ -80,8 +79,6 @@ builder.Services.AddScoped<IAnalyteReportRepository, SQLAnalyteReportRepository>
 
 
 builder.Services.AddScoped<ITokenRepository, TokenRepository>();
-
-builder.Services.AddAutoMapper(typeof(AutoMapperProfiles));
 
 builder.Services.AddIdentityCore<IdentityUser>()
     .AddRoles<IdentityRole>()

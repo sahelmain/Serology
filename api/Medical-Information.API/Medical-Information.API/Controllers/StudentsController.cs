@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+﻿using Medical_Information.API.Mappings;
 using Medical_Information.API.Models.Domain;
 using Medical_Information.API.Models.DTO;
 using Medical_Information.API.Repositories.Interfaces;
@@ -12,12 +12,10 @@ namespace Medical_Information.API.Controllers
     public class StudentsController : ControllerBase
     {
         private readonly IStudentRepository studentRepository;
-        private readonly IMapper mapper;
 
-        public StudentsController(IStudentRepository studentRepository, IMapper mapper)
+        public StudentsController(IStudentRepository studentRepository)
         {
             this.studentRepository = studentRepository;
-            this.mapper = mapper;
         }
 
         [HttpGet]
@@ -25,7 +23,7 @@ namespace Medical_Information.API.Controllers
         {
             var studentsModel = await studentRepository.GetAllStudentsAsync();
 
-            var studentsDTO = mapper.Map<List<StudentDTO>>(studentsModel);
+            var studentsDTO = studentsModel.Select(item => item.ToDto()).ToList();
 
             return Ok(studentsDTO);
         }
@@ -94,7 +92,7 @@ namespace Medical_Information.API.Controllers
                 return NotFound("Student not found");
             }
 
-            var studentDTO = mapper.Map<StudentDTO>(studentModel);
+            var studentDTO = studentModel.ToDto();
             
             return Ok(studentDTO);
         }
