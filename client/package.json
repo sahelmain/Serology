@@ -17,6 +17,7 @@
     "d3": "^7.9.0",
     "dayjs": "^1.11.13",
     "dotenv": "^16.4.5",
+    "html2canvas": "^1.4.1",
     "jspdf": "^4.2.1",
     "jwt-decode": "^4.0.0",
     "lucide-react": "^0.350.0",
@@ -26,25 +27,17 @@
     "react-hook-form": "^7.51.1",
     "react-markdown": "^9.0.1",
     "react-pdf-tailwind": "^2.3.0",
-    "react-router-dom": "^6.22.2",
-    "react-scripts": "5.0.1",
+    "react-router-dom": "^7.18.8",
     "remark-supersub": "^1.0.0",
     "tailwind-merge": "^2.2.1",
     "tailwindcss-animate": "^1.0.7",
-    "typescript": "^4.9.5",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+    "start": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "preview": "vite preview"
   },
   "browserslist": {
     "production": [
@@ -59,23 +52,22 @@
     ]
   },
   "devDependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
-    "@testing-library/jest-dom": "^5.17.0",
-    "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^13.5.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
     "@types/d3": "^7.4.3",
-    "@types/draft-js": "^0.11.18",
-    "@types/html2canvas": "^1.0.0",
-    "@types/jest": "^27.5.2",
-    "@types/node": "^16.18.86",
+    "@types/node": "^20.19.25",
     "@types/react": "^18.2.61",
     "@types/react-beautiful-dnd": "^13.1.8",
     "@types/react-dom": "^18.2.19",
-    "tailwindcss": "^3.4.1"
-  },
-  "overrides": {
-    "sockjs": {
-      "websocket-driver": "0.8.3"
-    }
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.4.21",
+    "happy-dom": "^21.0.4",
+    "postcss": "^8.5.23",
+    "tailwindcss": "^3.4.19",
+    "typescript": "~5.9.3",
+    "vite": "~6.4.6",
+    "vitest": "~4.1.12"
   }
 }

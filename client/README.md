@@ -1,46 +1,24 @@
-# Getting Started with Create React App
+# Serology client
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The React client uses Vite, TypeScript and Tailwind CSS. The [repository guide](../README.md) covers the .NET API and local database setup. Use fictional classroom records.
 
-## Available Scripts
+## Local development
 
-In the project directory, you can run:
+Use Node.js 20 or 22+ and npm. Run these commands in this directory.
 
-### `npm start`
+```sh
+npm ci
+export REACT_APP_API_URL=https://localhost:7214/api
+npm start
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Open [localhost on port 3000](http://localhost:3000). You can also set the API URL in a local `.env.local` file. Include the `/api` prefix and omit the trailing slash. This URL is part of the browser bundle. Keep credentials and signing keys in the API process.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Checks and production build
 
-### `npm test`
+- `npm test` runs the routing checks in Vitest using a simulated browser.
+- `npm run build` checks TypeScript and writes the production client to `build/`.
+- `npm run preview` serves the built client locally.
+- `npm audit` checks the dependency tree for known advisories.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+Set the API URL before building. Configure the production web server to serve `index.html` for client-side routes such as `/login` and `/register`.
