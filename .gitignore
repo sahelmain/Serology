@@ -1,0 +1,19 @@
+# Visual Studio and .NET build artifacts
+.vs/
+*.suo
+*.user
+[Bb]in/
+[Oo]bj/
+TestResults/
+
+# Client dependencies and generated bundles
+node_modules/
+client/build/
+coverage/
+
+# Local configuration
+.env
+.env.local
+.env.*.local
+appsettings.Local.json
+.DS_Store
